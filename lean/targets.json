@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-215819-26EE-BalancedDoubleStarsHaveLinearRamseyExcess",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0c710e562a027496bedd2f01bdd17474c6ac3f1f866778ff1be6f25449a42f3f",
+      "source": {
+        "revision": "1d7e380ae9c60ffda45460dc6a54eb8dbf65eb38",
+        "path": "README.md",
+        "sha256": "1aad0ed1ae7ed2db1d0417707344f5b7119d071e9da796472ad038731837839d",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section Nine, Problem Nine dot Two, second sentence, page eight",
+        "prior_credit": "Khamseh and Safareh posed the question and proved a constant excess bound in Theorem One dot Three. Trureturing proved the linear excess by blowing up a fourteen-vertex colouring, as recorded in Theorem One dot Four of its Blueprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist a real constant $\\delta>0$ and a positive integer $a_0$ such that for every integer $a\\ge a_0$ there is a three-colouring of the edges of $K_N$ for some integer $N>2a+2$ with no copy of $D(a,a)$ that omits a colour and with\n$$N+1\\ge (2+\\delta)a?$$\nSuch a colouring gives the lower bound $R^3_2(D(a,a))\\ge (2+\\delta)a$.",
+          "title": "Khamseh–Safareh Problem 9.2 on linear Ramsey excess for balanced double stars",
+          "value": "This asks whether omitting a colour from a copy of a balanced double star can require a host larger than the tree by a fixed positive fraction of its leaf count."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $\\delta>0$ 和正整数 $a_0$，使得对每个整数 $a\\ge a_0$，都能找到整数 $N>2a+2$ 及完全图 $K_N$ 的一种边三染色，其中每个 $D(a,a)$ 的副本都用到三种颜色，并且\n$$N+1\\ge (2+\\delta)a?$$\n这样的染色给出下界 $R^3_2(D(a,a))\\ge (2+\\delta)a$。",
+          "title": "Khamseh 与 Safareh 问题九点二中的平衡双星 Ramsey 数线性超额",
+          "value": "本题询问，为保证出现遗漏一种颜色的平衡双星，宿主的顶点数是否可能需要比树本身多出与每侧叶数成固定正比例的数量。"
+        }
+      }
+    }
+  }
 }

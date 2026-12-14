@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "δ = 0 被严格正性排除。正系数的数值由存在量词开放选择，2/13 是固定解答的见证。",
+      "clause": "positive-coefficient",
+      "conclusion": "δa 对每个受约束的 a 都为正。上游严格界给出 δ = 2/13，因此 2+δ = 28/13，与冻结目标的系数一致。",
+      "definitions": "δ 是实系数。基准项为 2a，增量为 δa。",
+      "dependencies": "需要实数次序、自然数到实数的嵌入和上游的整数严格界。",
+      "hypotheses": "要求严格正性 0 < δ，且后续每个 a 都满足 a ≥ a₀ ≥ 1。",
+      "nonvacuity": "有理数 2/13 在实数中严格大于零，实施件第 9 行给出该见证。",
+      "quantifiers": "δ 的存在量词在阈值和全称叶数量词之外，同一个 δ 用于整个尾段。",
+      "scope_and_credit": "逐字证据见 README 第 5 行、Target 第 11 行。固定正系数来自论文 Problem 9.2 第二句，数值见证来自 Trureturing。https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.md#L49-L65",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = a₀ 包含在内，a = 0 在题域之外。a₀ = 13 是见证阈值，其最小性不在冻结题面中。",
+      "clause": "eventual-leaf-count",
+      "conclusion": "所有达到阈值的整数叶数都有见证。原文没有写出 a₀，冻结的渐近读法要求整段成立，固定解答把任意满足 13 ≤ a 的 a 交给同一个上游定理。",
+      "definitions": "a₀ 是正整数阈值。满足 a ≥ a₀ ≥ 1 的整数和满足对应条件的自然数一一对应。",
+      "dependencies": "自然数次序及上游定理的 ha : 13 ≤ a 参数。",
+      "hypotheses": "Lean 用 1 ≤ a₀ 和 a₀ ≤ a。a 同时是平衡双星两侧各自的叶数。",
+      "nonvacuity": "采用 a₀ = 13 时，从 13 起的每个自然数都满足前提。a = 13、14 时构造分别给出阶数 29、31。",
+      "quantifiers": "先固定 δ 和 a₀，再对每个 a ≥ a₀ 量化，宿主和染色均在 a 的全称量词内部。",
+      "scope_and_credit": "逐字证据见 README 第 5 行、Target 第 12 至 13 行。论文给出渐近语境并提出线性超额问题，Trureturing 的固定构造覆盖全部 a ≥ 13。https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L146-L154",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = 12 时 q = 1，构造恰好达到平衡双星的顶点数。a = 13 时 q = 2，构造恰多一个顶点。",
+      "clause": "larger-host",
+      "conclusion": "令 q = ⌊(2a+1)/13⌋，构造取 n = 2a+1+q。若 a ≥ 13，则 2a+1 ≥ 27，故 q ≥ 2，n−(2a+2) = q−1 ≥ 1。",
+      "definitions": "n 是完全图的顶点数。2a+2 是两中心与两组 a 个叶子的总数。",
+      "dependencies": "自然数的加法、乘法、整数商与严格次序。固定实施件沿用上游存在定理的 hn。",
+      "hypotheses": "严格要求 2a+2 < n。该条件已蕴含 n 为正。",
+      "nonvacuity": "a = 13 时 n = 29，而 2a+2 = 28。",
+      "quantifiers": "每个合格 a 各取一个 n，随后同一 n 决定实下界和染色宿主。",
+      "scope_and_credit": "逐字证据见 README 第 5 行、Target 第 14 行。严格超过树阶是论文问题明示的限制，具体宿主阶数来自 Trureturing 的扩张。https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L146-L154",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结允许等号，上游见证满足严格大于。余数 r = 12 时整数差仍为 15。",
+      "clause": "real-linear-bound",
+      "conclusion": "代入 n = 2a+1+q 得 13(n+1)−28a = 27−r ≥ 15 > 0。转入实数并除以 13，得 n+1 > (28/13)a = (2+δ)a，从而蕴含冻结的非严格界。实施件第 13 至 17 行完成这个转换。",
+      "definitions": "a 和 n 经标准嵌入成为实数。题面的 ≥ 用交换两侧后的 ≤ 表示，右侧是 n 加一。",
+      "dependencies": "整数商与余数、自然数到实数的保序嵌入、正数除法和严格界到非严格界的转换。",
+      "hypotheses": "采用固定构造的 q、n 与 δ = 2/13。令 r = 2a+1−13q，则 0 ≤ r ≤ 12。",
+      "nonvacuity": "a = 13、n = 29 时，(2+2/13)a = 28，n+1 = 30，故不等式成立。",
+      "quantifiers": "对给定的 a，选出的 n 同时满足严格阶数条件和这个实数界。δ 来自外层存在量词。",
+      "scope_and_credit": "逐字证据见 README 第 6 行、Target 第 14 行。论文提出比例型 Ramsey 下界，冻结题面采用避免染色见证的 n+1。Trureturing 给出足以推出它的整数严格界。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.md#L49-L65",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "定义在 a = 0 时只剩中心边。题域从正阈值起。a = 1 时是四顶点路径，仍有两侧各一个叶。",
+      "clause": "balanced-double-star",
+      "conclusion": "顶点数为 2a+2，无向树边数为 2a+1，每个叶恰与其中心相邻。Target 与 SixLeafWitness 的顶点和邻接定义在展开后相同。",
+      "definitions": "外层和类型的 Bool 支含两个中心，内层和类型的两个 Fin a 分别给出互不相交的叶组。不同的中心相邻，false 接左叶组，true 接右叶组，叶间无树边。两种方向的中心与叶邻接均显式给出。",
+      "dependencies": "和类型的互斥注入、Bool 的两个值和 Fin a 的基数。",
+      "hypotheses": "两侧叶数取相同的 a，且被题面阈值限制为正。",
+      "nonvacuity": "a = 13 时有两中心、两组各 13 个叶及 27 条树边。",
+      "quantifiers": "对每个 a 给出一个树顶点型和定义于其任意两点的对称邻接关系。",
+      "scope_and_credit": "逐字证据见 README 第 15 行、Target 第 4 至 10 行。论文第 1 页定义 D(a,b)，固定题面取 a=b。Trureturing 给出这一树的 Lean 图定义。https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L237",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "简单图没有自环，表的对角项无须作为宿主边标签。跨类规则和同类规则涵盖全部异点对。",
+      "clause": "total-edge-colouring",
+      "conclusion": "上游把宿主顶点按模 14 分类，跨类边取十四点表的颜色，同类边取标签 0。表对称使跨类规则在无向边上良定义，因此对每条边都给出唯一颜色。",
+      "definitions": "TopEdgeLabeling 标记 Fin n 上的完全简单图的无向边。Fin 3 提供三个标签，可与论文的三个颜色一一对应。labelGraph c 的邻接恰表示相异的宿主点之间的边标为 c。",
+      "dependencies": "Mathlib 的 TopEdgeLabeling、EdgeLabeling.mk 和 labelGraph_adj，以及上游表的对称性。",
+      "hypotheses": "染色覆盖全部宿主边。论文允许某个标签未被使用，因此类型没有满射条件。",
+      "nonvacuity": "n = 29 时 0 与 14 在同一类，边标为 0。0 与 5 在不同类，表给出边标 1。",
+      "quantifiers": "每个合格 a 和所取 n 对应一个 χ。对宿主的每条边，χ 都取一个 Fin 3 标签。",
+      "scope_and_credit": "逐字证据见 README 第 17 行、Target 第 15 行。允许未用颜色的边染色定义见论文第 1 页，固定构造的赋色规则见上游 Lean。https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L35-L56",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n > 2a+2 时，单射的像有 2a+2 个顶点并留出宿主余量。像内未被选作树边的宿主边可以有任意标签。",
+      "clause": "ordinary-copy",
+      "conclusion": "对不同的像点，避开 c 等价于在对应颜色图的补图中相邻。实施件用 f.injective 和树邻接的端点不等构造补图邻接，再用 map_le_iff_le_comap 把逐边条件转成上游 HasCopy 所需的图包含关系。",
+      "definitions": "符号 ↪ 表示带单射性的映射。若 u、v 相邻，则 u ≠ v，单射给出 f u ≠ f v，因此两像点在完全宿主中有边。树中不相邻的点对没有逐边限制。",
+      "dependencies": "树图的无环性、完全图异点相邻、Function.Embedding、compl_adj 和 map_le_iff_le_comap。",
+      "hypotheses": "逐边避色只需要对中心边及两组叶边检验。宿主允许有额外顶点和像内额外边。",
+      "nonvacuity": "在 n = 29 的完全图中可以把 a = 13 的树顶点任意单射到 28 个宿主点。是否避色取决于这 27 条树边的标签。",
+      "quantifiers": "避色副本的候选见证含一个从全部树顶点到宿主顶点的单射。逐边要求对树中的每对相邻顶点成立。",
+      "scope_and_credit": "逐字证据见 README 第 15 行、Target 第 16 至 17 行。论文的普通副本语义见 Definition 1.1 与 Lemma 2.2。Trureturing 的 HasCopy 将该条件写成映图包含在补图中。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L30-L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "论证覆盖中心同类与异类。中心边本身若标为 c，该候选在中心边即无法遗漏 c。",
+      "clause": "avoidance-of-any-omitted-colour",
+      "conclusion": "若两中心在不同的模 14 类，中心边避开 c，故十四点表的两步性质给出共同的 c 色邻类。若在同一类，取任意其他基点应用两步性质，得到该类的一个 c 色邻类。所获邻类与中心所在的类相异，并含有至少 q 个形如 14i+w 的相异宿主点，其中 0 ≤ i < q。每个点到两个中心的边均为 c，所以既不能当中心，也不能当任一侧的叶。因而副本的像与这 q 个点不相交，要求 2a+2+q 个宿主点，比 n 多一个，矛盾。",
+      "definitions": "副本遗漏 c 指所有树边的像均在 c 色图之外。遗漏一种或多种颜色的副本都满足存在一个遗漏颜色的条件。",
+      "dependencies": "SixLeafWitness 的十四点两步性质、模 14 分类、同类点的显式注入及有限集基数比较。论文 Lemma 2.2 的必要条件也要求遗漏色共同邻点数不超过宿主余量。",
+      "hypotheses": "假设某副本遗漏 c，记中心的宿主像为 x、y。中心边避开 c。令 q = ⌊(2a+1)/13⌋，n = 2a+1+q，则 14q ≤ n。",
+      "nonvacuity": "a = 13 时至少两个点因共同的 c 色邻类而不能进入副本，宿主至多允许一个点在副本像外。",
+      "quantifiers": "同一 χ 排除任何颜色 c 和顶点单射 f 的联合见证。等价地，对每个 c 和每个 f，总有一条树边的像标为 c。",
+      "scope_and_credit": "逐字证据见 README 第 5 行、Target 第 16 至 17 行。论文定义颜色遗漏并给出共同邻点限制，Trureturing 提供十四点染色及扩张矛盾。https://arxiv.org/pdf/2612.18292v1#page=2 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L58-L125 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L358",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "避免染色在阶数 N 给出整数下界 N+1。若 N 已是允许避免染色的最大阶数，Ramsey 数就等于 N+1。下极限估计允许归一化数列的极限存在与否仍待另行确定。",
+      "clause": "ramsey-lower-bound",
+      "conclusion": "限制染色中的副本可经包含映射成为原宿主中的同色副本，因此限制后仍避免该副本。于是每个 m ≤ n 都有坏染色，最小合格阶数至少是 n+1。与实数界合成即得 README 的 Ramsey 下界。反过来，若同一 δ 的 Ramsey 下界在整个尾段成立，可增大阈值使 δa > 3，再按论文的最大坏宿主公式取 n = R³₂(D(a,a))−1，此 n 严格大于 2a+2 并提供同样的见证。上游结果还给出归一化 Ramsey 数的下极限至少 28/13。",
+      "definitions": "R³₂(D(a,a)) 是使每种三染色都有至少遗漏一种颜色的普通副本的最小完全图阶数。Target 直接陈述 README 下界所依赖的避免染色见证。",
+      "dependencies": "论文 Definition 1.1 和其后的最大坏宿主公式、染色沿顶点包含映射的限制、整数后继与实数不等式的传递性。",
+      "hypotheses": "同一 n 满足冻结的实数界，同时存在无避色副本的 χ。任意 m ≤ n 均可取一个 m 点子集并限制 χ。",
+      "nonvacuity": "a = 13 的避免染色有 N = 29，因而推出 R³₂(D(13,13)) ≥ 30。",
+      "quantifiers": "对每个受阈值约束的 a，存在满足 Target 第 14 至 17 行的一个染色见证。Ramsey 数定义对给定阶数的所有边三染色作全称量化。",
+      "scope_and_credit": "逐字证据见 README 第 7 行、Target 第 14 至 17 行，限制推论见 README 第 17 行。Ramsey 定义与坏染色换算来自论文，Trureturing 构造提供线性下界所需的宿主。https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.md#L49-L65",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f84832a776b816fdb3ce50e519d78d3678941fbcfffa55406c480b0078055aa",
+  "repository": "lean4human/L4H-20261214-215819-26EE-BalancedDoubleStarsHaveLinearRamseyExcess",
+  "reviewer_operation": "site-review-8jM3mYGgBDldnLrzls01cO6bt7WYn-sILW7vA_Wbv5g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-215819-26EE-BalancedDoubleStarsHaveLinearRamseyExcess，管理登记 ID 6b20667bd199317049a026ee，冻结修订 1。审查上下文与 HTTP 200 的审查回执正文相等，登记的仓库和发布坐标与相同源提交一致。README 第 1、5 至 7、11、15 和 17 行与登记、英文登记翻译及发布请求的标题、题面、出处和定义逐字相符。登记和实施请求中的 leanStatement 解码后与两处 Target.lean 逐字节相同，含末尾换行。重算 Target 的 SHA-256 与冻结摘要一致。原始 PDF 的 SHA-256 和固定上游八件快照的 SHA-256 与 Git blob 标识均与 identity.json 相符。\n\nPDF 第 1 页和 Library 记载作者 Amir Khamseh 与 Mohammad Hassan Safareh，版本为 2026 年 12 月 11 日的 arXiv:2612.18292v1，论文正式题名为 On (t−1)-chromatic Ramsey number of double stars。冻结引文按公开登记使用同一题名的纯文字释写，并保留作者、版本、年份、DOI 和定位。PDF 及印刷第 8 页的 Problem 9.2 第二句为 “Can colourings on more than 2a+2 vertices give R³₂(D(a,a)) ≥ (2+δ)a for some δ > 0?”。该句给出固定正系数，阈值 a₀ 是冻结表述根据渐近语境明确补出的量词。登记采用对每个充分大的 a 都成立的读法，上游定理正面证明这项读法。第 1 页的 Definition 1.1 与同页的删点说明给出避免染色和 Ramsey 下界间的换算，第 2 页 Lemma 2.2 说明普通副本及允许的宿主余量。第 2 页 Theorem 1.3 由论文作者证明 a 为 10、15 或 a ≥ 28 时的 R³₂(D(a,a)) ≥ 2a+3，超过 2a+2 一个顶点。第 8 页 Problem 9.2 的首句询问极限，尾句另问 Question 1.2 的范围。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8\n\n登记引用分别把问题和先前的常数超额归给论文作者，把线性构造归给 Trureturing。固定提交 6d94a047e581fac2102281f0aa115e7f82abe055 的 Blueprint 定理 1.4 以解决标记和 GID 对应本题第二句，档案逐字引出该句，Library 同时列出论文坐标和上游结果。Blueprint 的通用致谢链接指到 Problem 9.1，第二句的精确定位由登记引用、档案和 Library 给出。逐行核对固定 Solution.lean 的接口、见证和图映射，包括 δ = 2/13、a₀ = 13、与上游相同的 n，以及对每条树边用单射保证端点相异后进入补图的论证。十四点染色表按三种颜色各复算了全部 91 个无序异点对，均满足同色相邻或存在共同同色邻点。上游 Blueprint 记录了 Lean 定理的检查结果。上游档案另披露三个相关定理的依赖族来源绑定证书待完成，本次针对冻结题面及证明接口作静态复核。https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.md#L49-L65 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Problems/khamseh-safareh-2026-problem-9-2-linear-excess.md https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Library/EdgeLabeling/khamsehsafareh2026doublestars.md\n\n实际接受格式直接核对 frozen-receipts-0384/remark3Item2/remark3Item2 中的 request.json、response.json、after.json 和 disclosure.json。提交和后续查询均返回 HTTP 200，后续审查状态为 submitted，披露结果为 accepted。移除 agentDisclosure 后按键排序并紧凑序列化的 UTF-8 请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露记录的 requestDigest 相符。本件沿用已接受请求的主体结构、双语纯文字 reading、逐字证据对和逐条审计字段及 supported、matches 取值。",
+  "source_digest": "1aad0ed1ae7ed2db1d0417707344f5b7119d071e9da796472ad038731837839d",
+  "target_id": "proposition"
+}

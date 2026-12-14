@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0c710e562a027496bedd2f01bdd17474c6ac3f1f866778ff1be6f25449a42f3f",
-      "source": {
-        "revision": "1d7e380ae9c60ffda45460dc6a54eb8dbf65eb38",
-        "path": "README.md",
-        "sha256": "1aad0ed1ae7ed2db1d0417707344f5b7119d071e9da796472ad038731837839d",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Section Nine, Problem Nine dot Two, second sentence, page eight",
-        "prior_credit": "Khamseh and Safareh posed the question and proved a constant excess bound in Theorem One dot Three. Trureturing proved the linear excess by blowing up a fourteen-vertex colouring, as recorded in Theorem One dot Four of its Blueprint."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist a real constant $\\delta>0$ and a positive integer $a_0$ such that for every integer $a\\ge a_0$ there is a three-colouring of the edges of $K_N$ for some integer $N>2a+2$ with no copy of $D(a,a)$ that omits a colour and with\n$$N+1\\ge (2+\\delta)a?$$\nSuch a colouring gives the lower bound $R^3_2(D(a,a))\\ge (2+\\delta)a$.",
@@ -36,7 +23,44 @@
           "title": "Khamseh 与 Safareh 问题九点二中的平衡双星 Ramsey 数线性超额",
           "value": "本题询问，为保证出现遗漏一种颜色的平衡双星，宿主的顶点数是否可能需要比树本身多出与每侧叶数成固定正比例的数量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a = a₀ 包含在内。N = 2a+2 是树的顶点数，严格阶数条件要求至少再多一个顶点。N+1 = (2+δ)a 可满足冻结的不等式。上游固定构造在 a = 12 时只有 N = 26 = 2a+2，在 a = 13 时给出 N = 29 > 28。三种颜色均可充当候选遗漏颜色。",
+        "correspondence": {
+          "conclusion": "同一个避免染色的宿主阶数满足 N+1 ≥ (2+δ)a。限制染色使所有阶数至多 N 的宿主均有避免染色，故 R³₂(D(a,a)) ≥ N+1 ≥ (2+δ)a。",
+          "correspondence": "Target 第 4 至 10 行用 Bool 和两个不相交的 Fin a 构造树，第 11 至 14 行保留外层的统一常数和阈值、逐个叶数的宿主存在性、自然数严格阶数条件以及实数非严格下界。第 15 至 17 行表达完全图上的总边染色及对遗漏颜色和普通单射副本的联合否定。固定解答复用上游的线性超额定理，将自然数严格界转为要求的实数界，并用图补的邻接条件把 Target 的逐边表述接到上游的 HasCopy。https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L30-L33 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L146-L154",
+          "definitions": "原文第 1 页定义 t 染色为把边映射到 t 种可用颜色，允许某些颜色未被使用。Definition 1.1 定义遗漏至少一种颜色的副本及相应 Ramsey 数，同页定义 D(a,b) 为由一条中心边和两组悬挂边构成的树。第 2 页 Lemma 2.2 用中心边和所选叶边判断普通副本。冻结 README 第 15、17 行给出平衡情形的定义及限制染色的推论。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2",
+          "hypotheses": "先选实数 δ > 0 和正整数 a₀，随后遍历每个整数 a ≥ a₀。两中心各有 a 个叶子。每个 a 都可以有自己的有限完全图阶数 N > 2a+2 和边三染色。对任意候选遗漏颜色及任意顶点单射，避免条件排除副本的全部树边均避开该颜色的可能。",
+          "reviewer": "site-review-8jM3mYGgBDldnLrzls01cO6bt7WYn-sILW7vA_Wbv5g",
+          "scope": "审查修订 1 对应的仅是 Problem 9.2 第二句。该题第一句的极限存在与取值、第三句关于更多颜色或不平衡双星的范围，以及 Problem 9.1 的最小叶数及等号分类是原文的独立问题。归功核对覆盖论文、登记、固定上游 Lean、问题档案、Blueprint、Library 和实施件。https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 在 arXiv:2612.18292v1 第 9 节 Problem 9.2 第二句询问，能否通过在多于 2a+2 个顶点上的染色，得到 R³₂(D(a,a)) ≥ (2+δ)a，其中 δ 为某个正数。印刷页和 PDF 页均为 8。冻结 README 把这个渐近问题明确写成存在同一正系数及正整数阈值，并为每个达到阈值的叶数给出避免副本的染色。https://arxiv.org/pdf/2612.18292v1#page=8 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2"
+        },
+        "dependencies": "Target 通过 Mathlib 使用自然数和实数、有限类型、单射与 SimpleGraph.TopEdgeLabeling。固定实施件从 BlowupLowerBound 引入 exists_blowup_linear_excess，经 SixLeafWitness 使用十四点染色表和每种颜色的两步可达性质。避色条件的接口用图的 map、comap 与补图相邻判据。https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L9-L33 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L358",
+        "domains": "δ 在实数中取值。a₀、a 和 N 在自然数中取值，其正性分别由阈值及阶数条件保证，因而覆盖题面要求的整数。宿主顶点是 Fin n，标签是 Fin 3，副本是从树顶点到宿主顶点的单射。下界在把 a、n 嵌入实数后比较。",
+        "evidence": {
+          "audit_sha256": "85ac91b9730eff5e3c5c8162eb00f09caacef3fe205e8e916592739d62dda94e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f84832a776b816fdb3ce50e519d78d3678941fbcfffa55406c480b0078055aa"
+        },
+        "nonvacuity": "取 δ = 2/13、a₀ = 13。从 a = 13 起，固定扩张给出每个 a 的避免染色。首个宿主有 29 个顶点，树有 28 个顶点。扩张中至少两个顶点同时与假定的两中心以遗漏颜色相连，超过宿主允许留在副本之外的一个顶点。",
+        "preparer": "site-publication-1d7e380ae9c60ffda45460dc6a54eb8dbf65eb38",
+        "reviewer": "site-review-8jM3mYGgBDldnLrzls01cO6bt7WYn-sILW7vA_Wbv5g",
+        "source_sha256": "1aad0ed1ae7ed2db1d0417707344f5b7119d071e9da796472ad038731837839d",
+        "target_digest": "0c710e562a027496bedd2f01bdd17474c6ac3f1f866778ff1be6f25449a42f3f"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section Nine, Problem Nine dot Two, second sentence, page eight",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the question and proved a constant excess bound in Theorem One dot Three. Trureturing proved the linear excess by blowing up a fourteen-vertex colouring, as recorded in Theorem One dot Four of its Blueprint.",
+        "revision": "1d7e380ae9c60ffda45460dc6a54eb8dbf65eb38",
+        "sha256": "1aad0ed1ae7ed2db1d0417707344f5b7119d071e9da796472ad038731837839d"
+      },
+      "state": "ready",
+      "target_digest": "0c710e562a027496bedd2f01bdd17474c6ac3f1f866778ff1be6f25449a42f3f"
     }
   }
 }
